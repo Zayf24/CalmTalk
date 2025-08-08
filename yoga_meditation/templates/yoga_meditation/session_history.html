@@ -1,0 +1,58 @@
+{% extends "users/base.html" %}
+
+{% block main %}
+<div class="container my-5">
+    <h2 class="mb-4">Session History</h2>
+    
+    <div class="row g-4">
+        {% for session in sessions %}
+        <div class="col-md-6 col-lg-4">
+            <div class="session-card p-3 rounded">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5>{{ session.activity.name }}</h5>
+                    <span class="badge bg-brown">
+                        {{ session.progress|floatformat:0 }}% Completed
+                    </span>
+                </div>
+                
+                <div class="progress mb-3" style="height: 8px;">
+                    <div class="progress-bar bg-brown" 
+                         role="progressbar" 
+                         style="width: {{ session.get_progress_percentage }}%">
+                    </div>
+                </div>
+                
+                <div class="session-meta">
+                    <div class="d-flex justify-content-between">
+                        <small class="text-muted">
+                            {{ session.start_time|date:"M d, Y h:i A" }}
+                        </small>
+                        <small class="text-muted">
+                            {{ session.get_duration_display }}s
+                        </small>
+                    </div>
+                    <div class="text-end mt-2">
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center py-5">
+            <i class="fas fa-history fa-3x text-muted mb-3"></i>
+            <p class="text-muted">No completed sessions yet</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<style>
+.bg-brown {
+    background-color: #5c443d;
+}
+.session-card {
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(92, 68, 61, 0.1);
+}
+</style>
+{% endblock %}

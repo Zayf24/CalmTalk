@@ -1,0 +1,155 @@
+{% extends "users/base.html" %}
+
+{% block main %}
+<div class="container my-5">
+    <div class="row g-4">
+        <!-- Activity Details Column -->
+        <div class="col-lg-7">
+            <div class="sticky-top" style="top: 20px;">
+                <div class="card border-brown">
+                    <div class="card-header bg-brown text-white">
+                        <h4 class="mb-0">Activity Details</h4>
+                    </div>
+                    <div class="card-body">
+                        <!-- Image Display Fix -->
+                        {% if activity.image %}
+                        <img src="{{ activity.image.url }}" class="img-fluid rounded mb-3" alt="{{ activity.name }}">
+                        {% else %}
+                        <div class="bg-light rounded mb-3 p-5 text-center">
+                            <i class="fas fa-image fa-3x text-muted"></i>
+                        </div>
+                        {% endif %}
+                        
+                        <h5>{{ activity.name }}</h5>
+                        <div class="mb-3">
+                            <span class="badge bg-brown me-2">{{ activity.get_activity_type_display }}</span>
+                            <span class="badge bg-secondary">{{ activity.difficulty }}</span>
+                        </div>
+                        
+                        {% if activity.video_id %}
+    <iframe src="https://www.youtube.com/embed/{{ activity.video_id }}" 
+            allowfullscreen autoplay
+            class="rounded"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture">
+    </iframe>
+    {% else %}
+    <div class="bg-secondary text-white text-center p-4 rounded">
+        <i class="fas fa-video-slash fa-2x"></i>
+        <p class="mt-2 mb-0">Video unavailable</p>
+    </div>
+    {% endif %}
+
+                        <h6>Steps:</h6>
+                        <div class="steps-content small">
+                            {{ activity.steps|linebreaks }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tracking Column -->
+        <div class="col-lg-5">
+            <div class="card border-brown">
+                <div class="card-header bg-brown text-white">
+                    <h4 class="mb-0">Session Timer</h4>
+                </div>
+                <div class="card-body text-center">
+                    <div class="time-display mb-4">
+                        <div class="current-time display-4" id="timer">00:00</div>
+                        <div class="text-muted">
+                            Target: {{ activity.duration }} minutes
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-center gap-3">
+                        <button class="btn btn-success btn-lg" id="complete-btn">
+                            <i class="fas fa-check-circle me-2"></i>Complete
+                        </button>
+                        <button class="btn btn-danger btn-lg" id="cancel-btn">
+                            <i class="fas fa-times-circle me-2"></i>Cancel
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+/* Removed progress circle styles */
+.steps-content {
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.bg-brown {
+    background-color: #5c443d !important;
+}
+.border-brown {
+    border-color: #5c443d !important;
+}
+</style>
+
+<script>
+// JavaScript Explanation:
+// 1. Initialize session variables
+const sessionId = {{ session.id }};
+let timer;
+let seconds = 0;
+const targetSeconds = {{ activity.duration }} * 60;  // Convert minutes to seconds
+
+// 2. Timer update function
+function updateDisplay() {
+    // Calculate minutes and seconds
+    const mins = Math.floor(seconds / 60);
+    const secs = seconds % 60;
+    
+    // Update timer display with leading zeros
+    document.getElementById('timer').textContent = 
+        `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+}
+
+// 3. Session end handler
+function endSession(status) {
+    // Stop the timer
+    clearInterval(timer);
+    
+    // Prepare form data for POST request
+    const formData = new FormData();
+    formData.append('session_id', sessionId);
+    formData.append('status', status);
+    
+    // Send data to server
+    fetch("{% url 'save_session' %}", {
+        method: 'POST',
+        headers: {
+            'X-CSRFToken': '{{ csrf_token }}'
+        },
+        body: formData
+    }).then(response => {
+        // Redirect after saving
+        if (status === 'completed') {
+            window.location.href = "{% url 'session_history' %}";
+        } else {
+            window.location.href = "{% url 'activity_detail' pk=activity.pk %}";
+        }
+    });
+}
+
+// 4. Start the timer when page loads
+timer = setInterval(() => {
+    seconds++;
+    updateDisplay();
+    
+    // Auto-complete when target time reached
+    if(seconds >= targetSeconds) {
+        endSession('completed');
+    }
+}, 1000);  // Update every second
+
+// 5. Event listeners for buttons
+document.getElementById('complete-btn').addEventListener('click', () => endSession('completed'));
+document.getElementById('cancel-btn').addEventListener('click', () => endSession('abandoned'));
+</script>
+{% endblock %}

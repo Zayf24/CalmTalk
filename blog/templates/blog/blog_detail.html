@@ -1,0 +1,220 @@
+{% extends 'users/base.html' %}
+
+{% block head %}
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    /* General Body Styles */
+    /* General Body Styles */
+body {
+  font-family: 'Roboto', sans-serif;
+}
+
+/* Main Blog Post Section */
+#blog-post {
+  padding-top: 50px; /* Space for navbar */
+}
+
+/* Prevent Card from Overlapping Footer */
+.container {
+  margin-bottom: 150px; /* Ensures space before footer */
+}
+
+/* Post Details Card */
+.post-detail {
+  background: #efeded;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  padding: 2rem;
+  margin-top: 100px;
+  max-height: calc(100vh - 150px); /* Limits height to avoid footer overlap */
+  overflow-y: auto; /* Enables scrolling if content is too long */
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+/* Interactive Effect for Post */
+.post-detail:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* Post Title */
+.post-detail h1 {
+  font-size: 2.5rem;
+  color: #333;
+  font-weight: 700;
+}
+
+/* Post Meta Info */
+.post-detail p.text-muted {
+  font-size: 1rem;
+  color: #777;
+}
+
+/* Post Content */
+.post-content {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #333;
+}
+
+/* Tags Styling */
+.post-tags .badge {
+  margin-right: 5px;
+  background-color: #cce5ff;
+  color: #5c443d;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  padding: 6px 12px;
+}
+
+/* Comment Section Styling */
+.post-comments {
+  max-height: 300px; /* Keeps comments section compact */
+  overflow-y: auto;
+  padding-right: 10px;
+}
+
+/* Comments - Static (No Interactivity) */
+.post-comments .comment {
+  background: #f8f9fa;
+  padding: 1rem;
+  border-radius: 10px;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+/* Remove hover and animation on comments */
+.comment:hover {
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* Comment Author */
+.comment strong {
+  color: #5c443d;
+  font-size: 1.0rem;
+}
+
+/* Comment Timestamp */
+.comment small {
+  font-size: 0.8rem;
+  color: #6c757d;
+}
+
+/* Comment Form Styling */
+.comment-form form {
+  background-color: rgb(230, 228, 228);
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* Interactive Button Styles */
+.comment-form button,
+.btn.btn-primary {
+  background-color: #5c443d;
+  border: none;
+  color: #fff;
+  padding: 12px 20px;
+  font-size: 1rem;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.1s, box-shadow 0.3s;
+}
+
+/* Button Hover Effect */
+.comment-form button:hover,
+.btn.btn-primary:hover {
+  background-color: #4a362f;
+  transform: scale(1.05);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* Button Click Effect */
+.comment-form button:active,
+.btn.btn-primary:active {
+  transform: scale(0.98);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+/* Button Focus Effect */
+.comment-form button:focus,
+.btn.btn-primary:focus {
+  outline: none;
+  box-shadow: 0 0 10px rgba(92,68,61,0.8);
+  border: 2px solid #5c443d;
+}
+
+/* Link to Login */
+.comment-form p {
+  color: #333;
+  font-size: 1rem;
+}
+
+.comment-form p a {
+  color: #5c443d;
+  font-weight: 500;
+}
+
+  </style>
+{% endblock head %}
+
+{% block main %}
+  <section id="blog-post" class="py-5">
+    <div class="container">
+      <div class="post-detail">
+        <!-- Post Title and Meta Info -->
+        <h1 class="mb-3">{{ post.title }}</h1>
+        <p class="text-muted">
+          Posted by 
+          <strong>{{ post.author.username }}</strong>
+          on {{ post.created_at|date:"M d, Y" }}
+        </p>
+
+        <!-- Post Content -->
+        <div class="post-content my-4">
+          {{ post.content|linebreaks }}
+        </div>
+
+        <!-- Tags Section -->
+        {% if post.tags %}
+        <div class="post-tags mb-4">
+          {% for tag in post.tags.split %}
+            <span class="badge">{{ tag }}</span>
+          {% endfor %}
+        </div>
+        {% endif %}
+        
+        <hr>
+        
+        <!-- Comments Section -->
+        <h3>Comments</h3>
+        <div class="post-comments">
+          {% for comment in post.comment_set.all %}
+          <div class="comment">
+            <strong>{{ comment.author.username }}</strong>
+            says:
+            <p>{{ comment.content }}</p>
+            <small class="text-muted">{{ comment.created_at|timesince }} ago</small>
+          </div>
+          {% empty %}
+          <p>No comments yet. Be the first to comment!</p>
+          {% endfor %}
+        </div>
+
+        <!-- Comment Form (only visible to logged-in users) -->
+        {% if user.is_authenticated %}
+        <div class="comment-form mt-4">
+          <form method="post" action="{% url 'blog_detail' post.pk %}">
+            {% csrf_token %}
+            {{ comment_form.as_p }}
+            <button type="submit" class="btn btn-primary">Submit Comment</button>
+          </form>
+        </div>
+        {% else %}
+        <p><a href="{% url 'login' %}">Log in</a> to add a comment.</p>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+{% endblock main %}

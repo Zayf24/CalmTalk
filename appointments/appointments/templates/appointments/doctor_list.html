@@ -1,0 +1,143 @@
+{% extends "users/base.html" %}
+
+{% block head %}
+<style>
+    :root {
+        --button-color: #5c443d;
+        --button-hover: #4a3630;
+        --button-active: #382822;
+        /* Keep existing variables and add these */
+    }
+    .btn-primary {
+        background-color: var(--button-color);
+        border-color: var(--button-color);
+        color: #fff !important;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-primary:hover {
+        background-color: var(--button-hover);
+        border-color: var(--button-hover);
+        transform: translateY(-2px);
+    }
+    
+    .btn-outline-primary {
+        border-color: var(--button-color);
+        color: var(--button-color);
+    }
+    
+    .btn-outline-primary:hover {
+        background-color: var(--button-color);
+        color: #fff;
+    }
+    
+    /* Update status badges */
+    .status-badge {
+        background-color: rgba(92, 68, 61, 0.1);
+        color: var(--button-color);
+        border: 1px solid rgba(92, 68, 61, 0.2);
+    }
+    
+    /* Update form focus states */
+    .form-control:focus {
+        border-color: var(--button-color);
+        box-shadow: 0 0 0 0.25rem rgba(92, 68, 61, 0.25);
+    }
+    .doctor-card {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 15px;
+        transition: all 0.3s ease;
+        border: 1px solid rgba(92, 68, 61, 0.1);
+    }
+    .doctor-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 30px rgba(92, 68, 61, 0.1);
+    }
+    .specialization-badge {
+        background: rgba(92, 68, 61, 0.1);
+        color: #5c443d;
+        font-weight: 500;
+    }
+    .filter-card {
+        background: rgba(255, 255, 255, 0.98);
+        border-radius: 15px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    }
+</style>
+{% endblock %}
+
+{% block main %}
+<div class="container my-5" data-aos="fade-up">
+    <div class="filter-card p-4 mb-5">
+        <h2 class="display-6 fw-bold mb-4 text-center">Find Your Specialist</h2>
+        
+        <form method="get" class="row g-3">
+            <div class="col-md-8">
+                <select name="specialization" class="form-select form-select-lg">
+                    <option value="">All Specializations</option>
+                    {% for spec in specializations %}
+                    <option value="{{ spec }}" {% if spec == specialization %}selected{% endif %}>{{ spec }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-4">
+                <button type="submit" class="btn btn-primary btn-lg w-100">
+                    <i class="fas fa-filter me-2"></i>Filter
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <div class="row g-4">
+        {% for doctor in doctors %}
+        <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="{{ forloop.counter0|add:50 }}">
+            <div class="doctor-card p-4 h-100">
+                <div class="text-center mb-4">
+                    <div class="avatar-circle mb-3">
+                        <img src="{{ doctor.user.profile.image.url }}" alt="Dr. {{ doctor.user.username }}" 
+                             class="img-fluid rounded-circle" style="width: 120px; height: 120px; object-fit: cover;">
+                    </div>
+                    <h3 class="h4 fw-bold mb-1">Dr. {{ doctor.user.username }}</h3>
+                    <span class="specialization-badge badge rounded-pill px-3 py-2">
+                        {{ doctor.specialization }}
+                    </span>
+                </div>
+
+                <div class="doctor-details">
+                    <div class="d-flex align-items-center mb-2">
+                        <i class="fas fa-award me-2" style="color: #5c443d;"></i>
+                        <span>{{ doctor.experience_years }}+ Years Experience</span>
+                    </div>
+                    <div class="d-flex align-items-center mb-2">
+                        <i class="fas fa-rupee-sign me-2" style="color: #5c443d;"></i>
+                        <span>₹{{ doctor.consultation_fee }} Consultation Fee</span>
+                    </div>
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-star me-2" style="color: #5c443d;"></i>
+                        <span>4.8/5 (120 Reviews)</span>
+                    </div>
+                </div>
+
+                <div class="text-center mt-4">
+                    <a href="{% url 'doctor_schedule' doctor.id %}" 
+                       class="btn btn-primary px-4 py-2">
+                        <i class="fas fa-calendar-alt me-2"></i>View Schedule
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="text-center py-5">
+                <i class="fas fa-user-md fa-3x text-muted mb-3"></i>
+                <h4 class="fw-bold">No Doctors Found</h4>
+                <p class="text-muted">Try adjusting your filters or check back later</p>
+                <a href="{% url 'doctor_list' %}" class="btn btn-outline-primary">
+                    Clear Filters
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

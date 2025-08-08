@@ -1,0 +1,44 @@
+{% extends "users/base.html" %}
+
+{% block main %}
+<div class="container my-5">
+    <div class="card">
+        <div class="card-header bg-primary text-white">
+            Appointment Details
+        </div>
+        <div class="card-body">
+            <h5 class="card-title">Appointment with Dr. {{ appointment.doctor.user.username }}</h5>
+            <p class="card-text">
+                <strong>Date:</strong> {{ appointment.date|date:"M j, Y" }}<br>
+                <strong>Time:</strong> {{ appointment.time|time:"H:i" }}<br>
+                <strong>Status:</strong> 
+                <span class="badge {% if appointment.is_confirmed %}bg-success{% else %}bg-warning{% endif %}">
+                    {% if appointment.is_confirmed %}Confirmed{% else %}Pending{% endif %}
+                </span>
+            </p>
+            
+            {% if appointment.notes %}
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h6>Notes:</h6>
+                    <p>{{ appointment.notes }}</p>
+                </div>
+            </div>
+            {% endif %}
+            
+            <div class="mt-4">
+                {% if appointment.is_active %}
+                <a href="{% url 'video_call' appointment.id %}" 
+                   class="btn btn-success">
+                   Join Video Call
+                </a>
+                {% else %}
+                <button class="btn btn-secondary" disabled>
+                    Available at {{ appointment.time|time:"H:i" }}
+                </button>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

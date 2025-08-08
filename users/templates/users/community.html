@@ -1,0 +1,358 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community</title>
+
+    <!-- CSS -->
+     <link rel="stylesheet" href="{% static 'users/css/community.css' %}">
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+     <style>
+
+    #navbar{
+        display: flex;
+        align-items: center;
+        position: sticky;
+        width: 100%;
+        top: 0;
+        left: 0;
+        padding: 15px;
+        background-color:#dddbca;
+        box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+    #navbar.scrolled {
+        box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    }
+    .navbar-nav {
+        gap: 1rem;
+        /* Spacing between items */
+    }
+
+    .navbar-nav.mx-auto {
+        margin: 0 auto;
+        /* Ensures central alignment */
+    }
+    .navbar-collapse {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .nav-item a {
+        color: #000;
+        font-weight: bold;
+    }
+    .navbar,
+    .navbar * {
+        position: sticky;
+        z-index: 1050 !important;
+    }
+    .nav-item.dropdown:hover .dropdown-menu {
+    display: block;
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+.dropdown-menu {
+    background: rgba(255, 255, 255, 0.6); /* Light transparent white */
+    backdrop-filter: blur(10px); /* Blur effect */
+    border: none;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1); /* Soft shadow */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all 0.3s ease-in-out;
+}
+.dropdown-item:hover {
+    background: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(15px);
+}   
+
+@media screen and (max-width: 768px) {
+        .navbar-nav {
+            text-align: left;
+            /* Align text to the left */
+            display: block;
+            /* Ensure it stacks properly */
+        }
+
+        .navbar-collapse {
+            display: block;
+            /* Stack the items in a column */
+        }
+
+        .navbar-nav.mx-auto {
+            margin: 0;
+            /* Remove auto margin to align left */
+        }
+
+        .navbar-toggler {
+            margin-left: auto;
+            /* Keep the toggle button on the right */
+        }
+    }
+        /* Main layout */
+.community-section {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+}
+
+
+/* Blogs Section */
+.blogs-section {
+    max-height: 700px; /* Set a fixed height */
+    overflow-y: auto;  /* Enables vertical scrolling */
+    overflow-x: hidden; /* Prevents horizontal scrolling */
+    padding: 10px;
+    border: 1px solid #ddd;
+    /* border-radius: 10px; */
+    width: 100%;
+}
+
+.blog-title {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+/* Blog Cards */
+.blogs-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    padding-top: 20px;
+}
+
+.blog-card {
+    background: #E6E3D3 ;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 300px;
+    text-align: center;
+    transition: transform 0.3s ease-in-out;
+}
+.blog-card:hover{
+    transform: translateY(-5px);
+    box-shadow:  0 2px 3px rgba(0, 0, 0, 0.1) ;
+}
+
+.blog-card h3 {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.blog-card p {
+    color: gray;
+    font-size: 14px;
+}
+
+.btn_com{
+    background-color: rgba(255,255,255,0.5);
+    margin: auto;
+    padding: 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+body{
+    overflow: hidden;
+}
+
+
+
+</style>
+</head>
+<body>
+    <nav id="navbar" class="navbar navbar-expand-md">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="{% url 'home' %}">CALMTALK</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div id="menu" class="collapse navbar-collapse">
+                <ul class="navbar-nav mx-auto">  
+                    <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Home</a></li>
+                    
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="exploreDropdown" role="button" data-bs-toggle="dropdown">
+                            Explore
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="{% url 'activity_list' %}">Yoga and Meditation</a></li>
+                            <li><a class="dropdown-item" href="{% url 'journal_history' %}">Journal</a></li>
+                            <li><a class="dropdown-item" href="{% url 'results_history' %}">Wellness</a></li>
+                        </ul>
+                    </li>
+                    
+                    <li class="nav-item"><a class="nav-link" href="{% url 'community' %}">Community</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'dashboard' %}">Insights</a></li>
+                </ul>
+                
+                <ul class="navbar-nav"> 
+                    <li class="nav-item"><a class="nav-link" href="{% url 'profile' %}">Profile</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container_com">
+        
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Chat Section -->
+            <section class="chat-section" id="chatSection">
+                <div class="chat-header">
+                    <h2 id="currentGroup"></h2>
+                </div>
+                <div class="chat-messages" id="chatMessages">
+                    <!-- Messages will be added here -->
+                </div>
+                <div class="chat-input">
+                    <input type="text" placeholder="TYPE HERE..." id="messageInput">
+                </div>
+            </section>
+
+            <!-- Blogs Section -->
+            <section class="blogs-section">
+                <div class="blogs-header">
+                    <h2>BLOGS</h2>
+                </div>
+                {% if user.is_authenticated %}
+        <div class="text-center mt-4">
+            <!-- Button to trigger modal for creating blog post -->
+            <button class="createblog" data-bs-toggle="modal" data-bs-target="#createBlogModal">Create Blog Post</button>
+        </div>
+        <!-- Create Blog Post Modal -->
+<div class="modal fade" id="createBlogModal" tabindex="-1" aria-labelledby="createBlogModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form method="post" action="{% url 'home' %}">
+                {% csrf_token %}
+                <div class="modal-header" >
+                    <h5 class="modal-title" id="createBlogModalLabel">Create New Blog Post</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- Title Field -->
+                    <div class="mb-3">
+                        <label for="blogTitle" class="form-label">Title</label>
+                        <input type="text" class="form-control" id="blogTitle" name="title" placeholder="Post title" required>
+                    </div>
+                    <!-- Content Field -->
+                    <div class="mb-3">
+                        <label for="blogContent" class="form-label">Content</label>
+                        <textarea class="form-control" id="blogContent" name="content" rows="5" placeholder="Share your thoughts..." required></textarea>
+                    </div>
+                    <!-- Tags Field (Optional) -->
+                    <div class="mb-3">
+                        <label for="blogTags" class="form-label">Tags</label>
+                        <input type="text" class="form-control" id="blogTags" name="tags" placeholder="Comma separated tags">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" name="post_submit" class="btn" style="background-color: #6d534e;color: #fff;">Create Post</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endif %}
+                <div class="blogs-grid">
+                    {% for post in posts %}
+                    <div class="blog-card">
+                        <h3 class="blog-title">{{ post.title }}</h3>
+                        <p class="blog-author">By {{ post.author }} on {{ post.date }}</p>
+                        <p class="blog-content">{{ post.content|truncatewords:20 }}</p>
+                        <a href="{% url 'blog_detail' post.id %}" class="read-more-btn text-decoration-none">READ MORE</a>
+                    </div>
+                    {% empty %}
+                    <p>No blogs available.</p>
+                    {% endfor %}
+                </div>
+            </section>
+        </main>
+    </div>
+
+
+
+
+
+<!-- <script>
+    // DOM Elements
+const chatSection = document.getElementById('chatSection');
+const blogsSection = document.querySelector('.blogs-section');
+const chatMessages = document.getElementById('chatMessages');
+const messageInput = document.getElementById('messageInput');
+const currentGroup = document.getElementById('currentGroup');
+
+// Group chat data
+const groupChats = { 1: [], 2: [], 3: [], 4: [], 5: [] };
+
+let currentGroupId = null;
+
+// Group Discussion Functionality
+document.querySelectorAll('.group-item').forEach(item => {
+    item.addEventListener('click', () => {
+        const groupId = item.dataset.group;
+        currentGroupId = groupId;
+        const groupName = item.textContent;
+
+        // Set group title and add a back button
+        currentGroup.innerHTML = `
+    <button class="back-btn" onclick="showBlogs()">⬅ Back</button>
+    <span>${groupName}</span>
+`;
+
+        // Make chat section full width and hide blogs
+        chatSection.style.display = 'flex';
+        chatSection.style.width = '100%';
+        blogsSection.style.display = 'none';
+
+        loadGroupMessages(groupId);
+    });
+});
+
+// Show blogs and hide chat
+function showBlogs() {
+    chatSection.style.display = 'none';
+    blogsSection.style.display = 'block';
+}
+
+// Chat Functionality
+messageInput.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter' && messageInput.value.trim()) {
+        sendMessage(messageInput.value, currentGroupId);
+        messageInput.value = '';
+    }
+});
+
+function sendMessage(content, groupId) {
+    const message = { content, isSent: true };
+    groupChats[groupId].push(message);
+    displayMessage(message);
+}
+
+function displayMessage(msg) {
+    const message = document.createElement('div');
+    message.className = `message ${msg.isSent ? 'sent' : ''}`;
+    message.textContent = msg.content;
+    chatMessages.appendChild(message);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+// Load Group Messages
+function loadGroupMessages(groupId) {
+    chatMessages.innerHTML = '';
+    groupChats[groupId].forEach(displayMessage);
+}
+</script> -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

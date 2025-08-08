@@ -1,0 +1,391 @@
+{% extends 'users/base.html' %}
+{% load static %}
+{% block main %}
+<style>
+
+section{
+    background: linear-gradient(135deg, #dddbca, #d7dbd0);
+}
+.swiper-container {
+    width: 100%;
+    overflow: hidden; /* Prevent unwanted horizontal scrolling */
+}
+
+.swiper_blog {
+    width: 100%;
+}
+
+.swiper-wrapper {
+    display: flex;
+}
+
+.swiper-slide {
+    flex-shrink: 0; /* Prevent slides from resizing improperly */
+    width: auto; /* Adjust width to fit the container */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.post-card {
+    width: 100%; /* Ensures each post fits properly */
+    max-width: 300px; /* Adjust this to control post size */
+    padding: 20px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+    /* Card Hover Effect */
+    .post-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2); /* Enhanced shadow on hover */
+    }
+    
+    /* Post Title */
+    .post-header h4 {
+        font-size: var(--font-size-lg);
+        font-weight: 600;
+        color: var(--heading-color); /* Matches the website theme */
+        margin-bottom: 10px;
+        margin-top: 30px;
+    }
+    
+    /* Read More Button */
+    .read-more a,.createblog{
+        background: #5c443d; /* Updated button color */
+        color: #fff;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 8px;
+        transition: background 0.3s ease, transform 0.2s ease;
+        margin-top: 40px;
+    }
+    
+    /* Button Hover Effect */
+    .read-more a:hover,.createblog:hover{
+        background: #4a362f; /* Slightly darker shade for hover */
+        transform: scale(1.05);
+    }       
+
+    .btn {
+        background-color: #5c443d;
+        border: none;
+        color: #fff;
+        border-radius: 8px;
+        font-weight: bold;
+        transition: background-color 0.3s ease, transform 0.2s ease-in-out;
+    }
+
+    .btn:hover {
+        background-color: #4a362f;
+        border: none;
+        color: #fff;
+        transform: translateY(-2px);
+        opacity: 0.9;
+    }
+
+    .btn:active{
+        border: none;
+        background-color: #4a362f;
+        color: #fff;
+    }
+    .hero-section {
+  position: relative;
+  height: 100vh;
+  background: url('https://static.vecteezy.com/system/resources/previews/029/290/771/non_2x/ai-generative-of-a-man-practicing-mindfulness-and-meditation-in-a-peaceful-natural-environment-sony-a7s-realistic-image-ultra-hd-high-design-very-detailed-free-photo.jpg') center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+  /* White Blur Overlay */
+  .hero-section .overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(255, 245, 245, 0.4); 
+        backdrop-filter: blur(2px);          
+        z-index: 1;
+    }
+
+.hero-section .hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 0 1rem;
+  color: #333;
+}
+.blog-card {
+    background: #ffffff ;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 300px;
+    text-align: center;
+    transition: transform 0.3s ease-in-out;
+}
+.blog-card:hover{
+    transform: translateY(-5px);
+    box-shadow:  0 2px 3px rgba(0, 0, 0, 0.1) ;
+}
+
+.blog-card h3 {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.blog-card p {
+    color: gray;
+    font-size: 14px;
+}
+.read-more-btn {
+    background-color: #4a362f;
+    color: white;
+    border: none;
+    padding: 10px 30px;
+    border-radius: 20px;
+    cursor: pointer;
+    margin-top: auto;
+}
+
+/* Change the default pagination bullet color */
+.swiper-pagination-bullet {
+  background-color: #ebebeb;
+  opacity: 1; 
+}
+
+.swiper-pagination-bullet-active {
+  background-color: #000000; 
+}
+
+</style>
+
+<section class="hero-section" id="home" data-aos="fade-down" data-aos-delay="200" data-aos-duration="400">
+    <div class="overlay"></div>
+    <div class="hero-content">
+      <h1 class="fw-bold display-4 wel" style="color: #4a362f;">Your Journey to Inner Peace Starts Here</h1>
+      <p class="display-6 mb-4" style="color: #2a1f1b;" >Discover a safe space to talk, heal, and grow with CalmTalk.</p>
+      <a href="{% url 'assessment_test' %}" class="btn-lg mt-3 btn">Take a Test</a>
+    </div>
+  </section>
+  
+  
+  
+
+<!-- YOGA SECTION (Full screen) -->
+<section id="explore">
+    <div class="container text-center">
+      <!-- MixItUp buttons at the top of the Yoga section -->
+      <div class="mixitup-container"  data-aos="fade-down" data-aos-delay="100" data-aos-duration="300">
+        <button class="mixitup-item yoga"  data-filter=".yoga" style="background-color: #CEDBD5;">Yoga and Meditation</button>
+        <button class="mixitup-item wellness"  data-filter=".wellness" style="background-color: #CFCEDB;">Wellness</button>
+        <button class="mixitup-item journal"  data-filter=".journal" style="background-color: #DBCED3;">Journal</button>
+      </div>
+  
+      <!-- MixItUp content area -->
+      <div class="mixitup-content"  data-aos="fade-down" data-aos-delay="500" data-aos-duration="300">
+        <!-- YOGA CONTENT (Swiper) -->
+        <div class="swiper mySwiper mix yoga" style="display:block;background-color: #CEDBD5;">
+            <div class="swiper-wrapper">
+                <!-- Slide 1 -->
+                <div class="swiper-slide">
+                    <div class="row full-height-row">
+                        <!-- Image on the left -->
+                        <div class="col-md-6 full-height-col mt-5">
+                            <img src="{% static 'users/img/pranayama.png' %}" alt="Pranayam" class="placeholder-img"/>
+                        </div>
+                        <!-- Text on the right -->
+                        <div class="col-md-6 full-height-col text-start p-6">
+                            <h2 class="fw-bold">Pranayam</h2>
+                            <p>Unlock calmness and vitality with Pranayama.</p>
+                            <a class="btn btn-success" href="{% url 'activity_list' %}">Learn more</a>
+                        </div>
+                    </div>
+                </div>
+    
+                <!-- Slide 2 -->
+                <div class="swiper-slide">
+                    <div class="row full-height-row">
+                        <div class="col-md-6 full-height-col mt-5">
+                            <img src="{% static 'users/img/suryanamaskara.jpeg' %}" alt="Surya Namaskar" class="placeholder-img"/>
+                        </div>
+                        <div class="col-md-6 full-height-col text-start p-6">
+                            <h2 class="fw-bold">Surya Namaskar</h2>
+                            <p>Experience the transformative power of Surya Namaskar.</p>
+                            <a class="btn btn-success" href="{% url 'activity_list' %}">Learn more</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Swiper controls -->
+            <!-- <div class="swiper-pagination"></div> -->
+            <div class="swiper-button-prev"></div>
+            <div class="swiper-button-next"></div>
+        </div>
+    
+        <!-- MEDITATION CONTENT -->
+        <div class="mix wellness" style="display:none;background-color: #CFCEDB;border-radius: 10px;">
+            <h2>Find Peace Through Meditation</h2>
+            <p>Meditation helps you develop mindfulness and clarity, reducing stress and enhancing emotional balance.</p>
+            <button class="btn btn-success">Start Assessment</button>
+        </div>
+    
+        <!-- JOURNAL CONTENT -->
+        <div class="mix journal" style="display:none;background-color: #DBCED3;border-radius: 10px;">
+            <h2>Express Yourself Through Journaling</h2>
+            <p>Journaling helps you process emotions, gain clarity, and reflect on personal growth. Start writing today.</p>
+            <a class="btn btn-success" href="{% url 'journal_entry' %}">Start Journaling</a>
+        </div>
+    </div>
+    
+  </div>
+  </section>
+  
+
+<!-- Blog (placeholder example) -->
+<section id="blog" class="swiper-container py-5">
+    <div class="container">
+        <h2 class="text-center mb-4">Read Articles</h2>
+        <div class="swiper_blog">
+            <div class="swiper-wrapper">
+                {% for post in posts %}
+                 {% if 'article' in post.tags %}
+                <div class="swiper-slide">
+                    <div class="blog-card">
+                        <h3 class="blog-title">{{ post.title }}</h3>
+                        <p class="blog-author">By {{ post.author }} on {{ post.date }}</p>
+                        <p class="blog-content">{{ post.content|truncatewords:20 }}</p>
+                        <a href="{% url 'blog_detail' post.id %}" class="read-more-btn text-decoration-none">READ MORE</a>
+                    </div>
+                </div>
+                {% endif %}
+                {% empty %}
+                <div class="swiper-slide">
+                    <div class="no-posts text-center">
+                        <p class="text-muted">No blog posts yet. Be the first to share!</p>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            <!-- Swiper Navigation & Pagination -->
+            <div class="swiper-button-next"></div>
+            <div class="swiper-button-prev"></div>
+            <div class="swiper-pagination"></div>
+        </div>
+
+</section>
+
+<!-- Swiper JS -->
+<script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+<script>
+   document.addEventListener("DOMContentLoaded", function () {
+    var swiper = new Swiper(".swiper_blog", {
+        slidesPerView: 3, // Show 3 slides at a time
+        spaceBetween: 20, // Space between slides
+        loop: true, // Disable infinite loop
+        allowSlideNext: true, // Allow next slide navigation
+        allowSlidePrev: true, // Allow previous slide navigation
+        navigation: {
+            nextEl: ".swiper-button-next",
+            prevEl: ".swiper-button-prev",
+        },
+        pagination: {
+            el: ".swiper-pagination",
+            clickable: true,
+        },
+        breakpoints: {
+            320: { slidesPerView: 1 },  // Mobile: 1 slide
+            768: { slidesPerView: 2 },  // Tablets: 2 slides
+            1024: { slidesPerView: 3 }  // Desktop: 3 slides
+        }
+    });
+});
+    
+</script>
+
+
+
+
+<!-- FAQ's (placeholder example) -->
+<section id="faq" class="text-center">
+  <div class="container" data-aos="fade-down" data-aos-delay="200" data-aos-duration="400">
+      <h1 class="faq" style="color: #5c443d;">Frequently Asked Questions</h1>
+      <p class="mb-4">Find answers to the most common questions about mental health & wellness.</p>
+
+      <div class="accordion mx-auto" id="faqAccordion" style="max-width: 800px;">
+          <!-- Question 1 -->
+          <div class="accordion-item">
+              <h2 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q1">
+                      What is mental health and why is it important?
+                  </button>
+              </h2>
+              <div id="q1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">
+                      Mental health refers to emotional, psychological, and social well-being. It affects how we think, feel, and behave. Good mental health allows individuals to handle stress, maintain relationships, and make positive choices.
+                  </div>
+              </div>
+          </div>
+
+          <!-- Question 2 -->
+          <div class="accordion-item">
+              <h2 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q2">
+                      How can I improve my mental well-being?
+                  </button>
+              </h2>
+              <div id="q2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">
+                      Improving mental well-being involves practicing self-care, engaging in physical activities, maintaining social connections, managing stress, getting enough sleep, and seeking professional support when needed.
+                  </div>
+              </div>
+          </div>
+
+          <!-- Question 3 -->
+          <div class="accordion-item">
+              <h2 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q3">
+                      What are common signs of mental health issues?
+                  </button>
+              </h2>
+              <div id="q3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">
+                      Common signs include persistent sadness, excessive worry, mood swings, withdrawal from social activities, difficulty concentrating, and changes in sleep or appetite.
+                  </div>
+              </div>
+          </div>
+
+          <!-- Question 4 -->
+          <div class="accordion-item">
+              <h2 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q4">
+                      When should I seek professional help?
+                  </button>
+              </h2>
+              <div id="q4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">
+                      You should consider seeking help if you experience prolonged distress, anxiety, or depression that affects daily life, relationships, or work. Therapists and counselors can provide guidance and support.
+                  </div>
+              </div>
+          </div>
+
+          <!-- Question 5 -->
+          <div class="accordion-item">
+              <h2 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q5">
+                      How can I support a loved one struggling with mental health?
+                  </button>
+              </h2>
+              <div id="q5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">
+                      Show empathy, listen without judgment, encourage professional help, and offer emotional and practical support. Small gestures of kindness can make a big difference.
+                  </div>
+              </div>
+          </div>
+      </div>
+  </div>
+</section>
+{% endblock main %}

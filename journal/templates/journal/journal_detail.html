@@ -1,0 +1,155 @@
+{% extends 'users/base.html' %}
+
+{% block head %}
+<style>
+    /* General Styling */
+    body {
+        /* background-color: var(--background-color); */
+        color: var(--text-color);
+        font-family: var(--font-family);
+    }
+
+    .container {
+        max-width: 800px;
+        margin: auto;
+        padding: 25px 20px;
+    }
+
+    /* Card Styles */
+    .card {
+        box-shadow: 0 4px 6px var(--box-shadow-color);
+        border: none;
+        border-radius: 10px;
+        padding: 20px;
+        transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    }
+
+    .card:hover {
+        transform: scale(1.02);
+        box-shadow: 0 6px 10px var(--box-shadow-color);
+    }
+
+    .card-body {
+        padding: 20px;
+        border-radius: 10px;
+    }
+
+    /* Card Title */
+    .card-title {
+        font-size: var(--font-size-xl);
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+
+    /* Badge */
+    .badge {
+        margin-top: -10px;
+        padding: 6px 12px;
+        border-radius: 5px;
+        font-size: var(--font-size-sm);
+        font-weight: bold;
+    }
+
+    /* Journal Content */
+    .journal-content {
+        font-size: var(--font-size-md);
+        overflow-wrap: break-word;
+        word-break: break-word;
+        margin-top: 15px;
+        line-height: 1.6;
+    }
+
+    /* Button Styles */
+    .btn {
+        border-radius: 8px;
+        font-weight: bold;
+        transition: background-color 0.3s ease, transform 0.2s ease-in-out;
+    }
+
+    .btn:hover {
+        transform: translateY(-2px);
+        opacity: 0.9;
+    }
+
+    /* Primary Button */
+    .btn-primary {
+        background-color: #5c443d;
+        border: none;
+        color: #fff;
+        font-weight: 400;
+        padding: 10px 20px;
+        display: inline-block;
+        margin-top: 15px;
+    }
+    .btn-primary:hover {
+        background-color: #4a362f;
+    }
+
+    /* Secondary Button */
+    .btn-secondary {
+        background-color: #6c5a4f;
+        border: none;
+        color: #fff;
+        padding: 10px 20px;
+    }
+    .btn-secondary:hover {
+        background-color: #5a473e;
+    }
+
+    /* Navigation Container for Entry Navigation Buttons */
+    .navigation-container {
+        margin-top: 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .navigation-container a {
+        flex: 1;
+        margin: 0 10px;
+        text-align: center;
+    }
+</style>
+{% endblock head %}
+
+{% block main %}
+<div class="container">
+    <div class="card" style="background-color: {{ entry.mood.color }}; color: {{ entry.mood.text_color }};">
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center">
+                <h2 class="card-title">{{ entry.created_at|date:"F d, Y" }}</h2>
+                <small class="badge" style="background-color: var(--accent-color); color: var(--text-color);">
+                    Mood: {{ entry.mood.name }}
+                </small>
+            </div>
+            <hr>
+            <div class="journal-content">
+                {{ entry.content|safe }}
+            </div>
+            
+            <!-- Navigation Buttons Container -->
+            <div class="navigation-container">
+                {% if previous_entry %}
+                    <a href="{% url 'journal_detail' previous_entry.id %}" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Newer Entry
+                    </a>
+                {% else %}
+                    <div></div>
+                {% endif %}
+                
+                <a href="{% url 'journal_history' %}" class="btn btn-primary">
+                    <i class="fas fa-home"></i> Journal History
+                </a>
+                
+                {% if next_entry %}
+                    <a href="{% url 'journal_detail' next_entry.id %}" class="btn btn-secondary">
+                        Older Entry <i class="fas fa-arrow-right"></i>
+                    </a>
+                {% else %}
+                    <div></div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock main %}

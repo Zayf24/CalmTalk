@@ -1,0 +1,74 @@
+{% extends "users/base.html" %}
+
+{% block main %}
+<div class="container my-5">
+    <div class="row g-4">
+        <!-- Media Section -->
+        <div class="col-md-6">
+            {% if activity.image %}
+            <img src="{{ activity.image.url }}" class="img-fluid rounded shadow" alt="{{ activity.name }}">
+            {% endif %}
+            
+            {% if activity.video_url %}
+            <div class="ratio ratio-16x9 mt-4">
+                {% if activity.video_id %}
+    <iframe src="https://www.youtube.com/embed/{{ activity.video_id }}" 
+            allowfullscreen
+            class="rounded"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture">
+    </iframe>
+    {% else %}
+    <div class="bg-secondary text-white text-center p-4 rounded">
+        <i class="fas fa-video-slash fa-2x"></i>
+        <p class="mt-2 mb-0">Video unavailable</p>
+    </div>
+    {% endif %}
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Details Section -->
+        <div class="col-md-6">
+            <div class="d-flex align-items-center gap-3 mb-4">
+                <h1 class="mb-0">{{ activity.name }}</h1>
+                <span class="badge bg-brown">{{ activity.difficulty }}</span>
+            </div>
+            
+            <div class="mb-4">
+                <p class="lead">{{ activity.description }}</p>
+            </div>
+
+            <div class="card border-brown mb-4">
+                <div class="card-header bg-brown text-white">
+                    <h5 class="mb-0">Step-by-Step Guide</h5>
+                </div>
+                <div class="card-body">
+                    {{ activity.steps|linebreaks }}
+                </div>
+            </div>
+
+            <a href="{% url 'activity_list' %}" class="btn btn-outline-custom">
+                <i class="fas fa-arrow-left me-2"></i>Back to List
+            </a>
+        </div>
+    </div>
+</div>
+
+<style>
+.bg-brown {
+    background-color: #5c443d !important;
+}
+.border-brown {
+    border-color: #5c443d !important;
+}
+.btn-brown {
+    background-color: #5c443d;
+    color: white;
+    border: none;
+}
+.btn-brown:hover {
+    background-color: #4a362f;
+    color: white;
+}
+</style>
+{% endblock %}

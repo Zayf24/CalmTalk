@@ -1,0 +1,59 @@
+{% extends 'users/base.html' %}
+
+{% block head %}
+<style>
+    /* General Styling */
+    body {
+        {% comment %} background-color: var(--background-color); {% endcomment %}
+        color: var(--text-color);
+        font-family: var(--font-family);
+    }
+
+    .container {
+        {% comment %} max-width: 900px; {% endcomment %}
+        margin: auto;
+        padding: 25px 20px;
+    }
+
+    /* Card Styles */
+    .card {
+        box-shadow: 0 4px 6px var(--box-shadow-color);
+        border: none;
+        border-radius: 10px;
+        padding-bottom: 25px;
+    }
+
+    /* Card Body */
+    .card-body {
+        border-radius: 10px;
+        padding: 20px;
+    }
+
+    /* Mood Analytics Graph */
+    .text-center {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .img-fluid {
+        width: 100%;
+        {% comment %} max-width: 700px; /* Increased max size */ {% endcomment %}
+        height: auto;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px var(--box-shadow-color);
+    }
+</style>
+{% endblock head %}
+
+{% block main %}
+<div class="container">
+    <div class="card">
+        <div class="card-body" style="background-color: {{ dominant_mood.color }}; color: {{ dominant_mood.text_color }};">
+            <div class="text-center">
+                <img src="data:image/png;base64,{{ graphic }}" alt="Mood Analytics Graph" class="img-fluid">
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock main %}

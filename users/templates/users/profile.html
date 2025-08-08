@@ -1,0 +1,307 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ user.name }}'s Profile</title>
+    <!-- FontAwesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+<!-- Remix Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Poppins, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #f0f0f0;
+            padding: 20px;
+        }
+
+        .profile-container {
+            display: flex;
+            background-color: #e5e3d9;
+            border-radius: 24px;
+            width: 100%;
+            max-width: 1200px;
+            min-height: 600px;
+            overflow: hidden;
+        }
+
+        .profile-left {
+            flex: 1;
+            padding: 40px;
+            border-right: 1px solid #ccc;
+        }
+
+        .profile-right {
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+        }
+
+        .profile-pic {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background-color: #fff;
+            margin: 0 auto 30px;
+            overflow: hidden;
+        }
+
+        .profile-pic img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-info {
+            margin-top: 6rem;
+            margin-right: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .info-item {
+            font-size: 1.2rem;
+            color: #333;
+        }
+
+        .info-label {
+            font-weight: 500;
+            margin-bottom: 5px;
+            color: #666;
+        }
+
+        .edit-link {
+            color: #0066cc;
+            text-decoration: none;
+            margin-top: 20px;
+            display: inline-block;
+        }
+
+        .edit-link:hover {
+            text-decoration: underline;
+        }
+
+
+
+        .logout-btn {
+            background-color: #5c443d;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.3s;
+            margin-bottom: 10px;
+            text-decoration: none;
+        }
+
+        .logout-btn:hover {
+            background-color: #583126;
+        }
+
+        /* Custom Scrollbar */
+        .blogs-container::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .blogs-container::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 4px;
+        }
+
+        .blogs-container::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 4px;
+        }
+
+        .blogs-section {
+            max-height: 645px; /* Set a fixed height */
+            overflow-y: auto;  /* Enables vertical scrolling */
+            overflow-x: hidden; /* Prevents horizontal scrolling */
+            padding: 10px;
+            border: 1px solid #ddd;
+            /* border-radius: 10px; */
+            width: 100%;
+        }
+
+.blog-title {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #583126;
+}
+
+/* Blog Cards */
+.blogs-container {
+    display: flex;
+    flex-direction: column; /* Stack blogs vertically */
+    gap: 20px;
+    justify-content: flex-start;
+    padding-top: 20px;
+    max-height: 70%;
+    display: justify-content;
+    max-height: 400px; /* Set a max height for scrolling */
+    overflow-y: auto;  /* Enable vertical scrolling */
+    overflow-x: hidden; /* Prevent horizontal scrolling */
+    padding-right: 10px; /* Avoid scrollbar overlapping text */
+}
+
+.blog-card {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+    justify-content: space-between; 
+    background: #ffffff ;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    text-align: center;
+    transition: transform 0.3s ease-in-out;
+    text-decoration: none;
+}
+.blog-card:hover{
+    transform: translateY(-5px);
+    box-shadow:  0 2px 3px rgba(0, 0, 0, 0.1) ;
+}
+
+.blog-card h3 {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.blog-card p {
+    
+    /* align-items: end; */
+    align-self: flex-end;
+    color: gray;
+    font-size: 14px;
+}
+
+h1{
+    margin: auto;
+}
+
+.blog-card:hover::after {
+    content: "Click to read more";
+    position: absolute;
+    bottom: -5px;
+
+    left: 18%;
+    z-index: 100;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,0.75);
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    opacity: 0;
+    margin-top: 2rem;
+    animation: fadeIn 0.3s forwards;
+}
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .profile-container {
+                flex-direction: column;
+                margin: 10px;
+            }
+
+            .profile-left, .profile-right {
+                padding: 20px;
+            }
+
+            .profile-pic {
+                width: 150px;
+                height: 150px;
+            }
+
+            .blogs-container {
+                max-height: 300px;
+            }
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="profile-container">
+        <div class="profile-left">
+            <a href="{% url 'home' %}" class="logout-btn text-decoration-none">Back </a>
+            <!-- <div class="profile-pic">
+                {% if user.image %}
+                    <img src="{{ user.image.url }}" alt="Profile Picture">
+                {% else %}
+                    <img src="{% static 'users/img/calmtalk.png' %}" alt="Default Profile Picture">
+                {% endif %}
+            </div> -->
+            <div class="profile-info">
+                <div class="info-item">
+                    <div class="info-label">Name: <h4>{{ user.name }}</h4> </div>
+                    
+                </div>
+                <div class="info-item"> 
+                    <div class="info-label">Username: <h4>{{ user.username }}</h4> </div>
+                    
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Phone:  <h4>{{ user.phone }}</h4></div>
+                   
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Date of Birth:<h4>{{ user.date_of_birth }}</h4></div>
+                    
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Email:<h4>{{ user.email }}</h4></div>
+                    
+                </div>
+               
+            </div>
+        </div>
+        <div class="profile-right">
+            <h1 class="blogs-title">Your Blogs
+                
+            </h1>
+            <div class="blogs-container justify-content-around">
+                {% for post in posts %}
+                <a class="blog-card" href="{% url 'blog_detail' post.id %}" >
+                    
+            <h3 class="blog-title">{{ post.title }}</h3>
+            <p>Posted on {{ post.created_at}}</p>
+            <form action="{% url 'delete_blog' post.id %}" style="right: 1;" method="POST">
+                {% csrf_token %}
+                <button type="submit" class="" style="background-color: rgb(247, 70, 70); color: white; border: none; padding:2px 5px; border-radius: 5px; cursor: pointer;width: 30px;height: 7px;margin-top: 1.25rem;"> </button>
+            </form>
+                </a>
+                {% empty %}
+                <p>No blogs available.</p>
+                {% endfor %}
+            </div>
+            <form action="{% url 'logout' %}" method="POST">
+                {% csrf_token %}
+                <button type="submit" class="logout-btn">Logout</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

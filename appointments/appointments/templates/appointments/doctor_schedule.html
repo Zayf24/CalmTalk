@@ -1,0 +1,82 @@
+{% extends "users/base.html" %}
+{% load tz %}
+
+{% block head %}
+<style>
+    .schedule-day {
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 12px;
+        transition: all 0.3s ease;
+        border: 1px solid rgba(92, 68, 61, 0.1);
+    }
+    .schedule-day:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 30px rgba(92, 68, 61, 0.1);
+    }
+    .time-slot {
+        border-left: 3px solid #5c443d;
+        transition: all 0.2s ease;
+    }
+    .time-slot:hover {
+        transform: translateX(10px);
+        background: rgba(92, 68, 61, 0.05);
+    }
+    .slot-badge {
+        background: rgba(92, 68, 61, 0.1);
+        color: #5c443d;
+    }
+    .btn-outline-custom {
+        color: #5c443d;
+        border-color: #5c443d;
+    }
+    .btn-outline-custom:hover {
+        background: #5c443d;
+        color: white;
+    }
+    .slot-available-badge {
+        background: #5c443d;
+        color: white;
+    }
+</style>
+{% endblock %}
+
+{% block main %}
+<div class="container my-5" data-aos="fade-up">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="display-6 fw-bold mb-0" style="color: #5c443d;">Dr. {{ doctor.user.username }}'s Schedule</h2>
+        <a href="{% url 'doctor_list' %}" class="btn btn-outline-custom">
+            <i class="fas fa-chevron-left me-2"></i>Back to Doctors
+        </a>
+    </div>
+
+    <div class="row g-4">
+        {% for date, slots in schedule.items %}
+        <div class="col-md-6 col-lg-4">
+            <div class="schedule-day p-3 h-100">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="mb-0" style="color: #5c443d;">{{ date|date:"D, M j" }}</h5>
+                    <span class="badge slot-badge">{{ slots|length }} slots</span>
+                </div>
+                
+                {% if slots %}
+                <div class="list-group">
+                    {% for slot in slots %}
+                    <a href="{% url 'book_appointment' doctor.id %}?date={{ date|date:"Y-m-d" }}&time={{ slot }}"
+                       class="time-slot list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                        <span>{{ slot }}</span>
+                        <span class="badge slot-available-badge rounded-pill">Available</span>
+                    </a>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="text-center py-3">
+                    <i class="fas fa-ban fa-2x text-muted mb-2"></i>
+                    <p class="text-muted mb-0">No available slots</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

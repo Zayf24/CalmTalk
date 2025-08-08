@@ -1,0 +1,89 @@
+{% extends 'users/base.html' %}
+
+{% block main %}
+<!-- Mood Selection Modal -->
+<div class="modal fade" id="moodModal" tabindex="-1" aria-labelledby="moodModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content" style="background-color: var(--primary-color); border: none; border-radius: 10px; box-shadow: 0 4px 6px var(--box-shadow-color);">
+      <div class="modal-header" style="border-bottom: 2px solid #5c443d;">
+        <h5 class="modal-title" id="moodModalLabel" style="color: var(--heading-color); font-size: var(--font-size-xl);">
+          How are you feeling today?
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        {% for mood in moods %}
+          <button class="btn m-1 mood-btn" 
+                  data-mood-id="{{ mood.id }}" 
+                  data-mood-color="{{ mood.color }}" 
+                  data-mood-text-color="{{ mood.text_color }}" 
+                  style="background-color: #5c443d; border: none; color: #fff;">
+            {{ mood.name }}
+          </button>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Journal Entry Form (initially hidden) -->
+<div id="journalForm" style="display: none; padding-bottom:25px;" class="container mt-4 rounded">
+  <div class="card" style="box-shadow: 0 4px 6px var(--box-shadow-color); border: none; border-radius: 10px;">
+    <!-- Add an ID to the card-body so we can change its background -->
+    <div class="card-body" id="journalCardBody" style="background-color: var(--secondary-color);">
+      <h2 class="text-center mb-4" style="color: var(--heading-color); font-size: var(--font-size-xl);">
+        New Journal Entry
+      </h2>
+      <form method="post">
+        {% csrf_token %}
+        {{ form.mood.as_hidden }}
+        <div class="mb-3">
+          <label for="{{ form.content.id_for_label }}" class="form-label">Journal Entry</label>
+          <textarea class="form-control" id="editor" name="{{ form.content.name }}" rows="5" placeholder="Describe your day..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="background-color: #5c443d; border: none; color: #fff;">
+          Save Entry
+        </button>
+        <p style="font-size: 0.9rem; margin-top: 1rem; text-align: center;opacity: .6;">
+          Your data is secure with us
+        </p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const modal = new bootstrap.Modal(document.getElementById('moodModal'));
+  const journalForm = document.getElementById('journalForm');
+  const journalCardBody = document.getElementById('journalCardBody');
+  const moodInput = document.querySelector('input[name="mood"]');
+  const moodButtons = document.querySelectorAll('.mood-btn');
+
+  // Show modal on page load
+  modal.show();
+
+  moodButtons.forEach(button => {
+    button.addEventListener('click', function() {
+      const moodId = this.dataset.moodId;
+      const backgroundColor = this.dataset.moodColor;
+      const textColor = this.dataset.moodTextColor;
+
+      // Set the mood in the hidden input
+      moodInput.value = moodId;
+
+      // Set the background and text color for the page
+      document.body.style.backgroundColor = backgroundColor;
+      document.body.style.color = textColor;
+
+      // Also update the journal entry card body background to match the mood
+      journalCardBody.style.backgroundColor = backgroundColor;
+
+      // Hide modal and show journal form
+      modal.hide();
+      journalForm.style.display = 'block';
+    });
+  });
+});
+</script>
+{% endblock main %}

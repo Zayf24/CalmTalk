@@ -1,0 +1,440 @@
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+    /* Define root variables for easy customization */
+    :root {
+        --primary-color: #dddbca;
+        --secondary-color: #eef7ff;
+        --accent-color: #cce5ff;
+        --text-color: #333;
+        --heading-color: #000;
+        --box-shadow-color: rgba(0, 0, 0, 0.1);
+        --font-family: 'Poppins', sans-serif;
+        --font-size-base: 16px;
+        --font-size-lg: 18px;
+        --font-size-xl: 24px;
+    }
+
+    
+
+    /* Global Styles */
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: var(--font-family);
+        background-color: var(--primary-color);
+        color: var(--text-color);
+        font-size: var(--font-size-base);
+        scroll-behavior: smooth;
+    }
+
+    /* Navbar */
+    #navbar {
+        position: sticky;
+        width: 100%;
+        top: 0;
+        left: 0;
+        padding: 15px;
+        transition: background-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        /* z-index: 1050; */
+        /* Ensuring it stays on top of all content */
+        background-color: var(--primary-color);
+        /* Initially transparent */
+        box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .form {
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* Navbar when scrolled */
+    #navbar.scrolled {
+        background-color: #dddbca;
+        /* Change this color as needed */
+        box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Center navbar links */
+    .navbar-nav {
+        gap: 1rem;
+        /* Spacing between items */
+    }
+
+    /* Center the first navbar list */
+    .navbar-nav.mx-auto {
+        margin: 0 auto;
+        /* Ensures central alignment */
+    }
+
+    /* Ensure the Profile link stays on the right */
+    .navbar-collapse {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .nav-item a {
+        color: #000;
+        font-weight: bold;
+    }
+
+    /* Ensure the navbar is always above everything */
+    .navbar,
+    .navbar * {
+        position: sticky;
+        z-index: 1050 !important;
+    }
+
+ /* Enable dropdown on hover */
+.nav-item.dropdown:hover .dropdown-menu {
+    display: block;
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* Dropdown menu with blur effect */
+.dropdown-menu {
+    background: rgba(255, 255, 255, 0.6); /* Light transparent white */
+    backdrop-filter: blur(10px); /* Blur effect */
+    border: none;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1); /* Soft shadow */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all 0.3s ease-in-out;
+}
+
+/* Smooth hover effect for dropdown items */
+.dropdown-item:hover {
+    background: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(15px);
+}
+
+/* Hero Section with Background Image */
+/* Hero Section with Background Image */
+.hero-section {
+    position: relative;
+    height: 100vh; /* Adjust height as needed */
+    background: url('https://static.vecteezy.com/system/resources/previews/029/290/771/non_2x/ai-generative-of-a-man-practicing-mindfulness-and-meditation-in-a-peaceful-natural-environment-sony-a7s-realistic-image-ultra-hd-high-design-very-detailed-free-photo.jpg') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  
+  
+  /* White Blur Overlay */
+    .hero-section .overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(255, 255, 255, 0.4); 
+        backdrop-filter: blur(5px);          
+        z-index: 1;
+    }
+  
+  /* Content on top of the image */
+  .hero-section .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;  /* Center text; change to left-align if preferred */
+    padding: 0 1rem;
+    color: #333;         /* Ensure contrast against the overlay */
+  }
+  
+
+    @media screen and (max-width: 768px) {
+        .navbar-nav {
+            text-align: left;
+            /* Align text to the left */
+            display: block;
+            /* Ensure it stacks properly */
+        }
+
+        .navbar-collapse {
+            display: block;
+            /* Stack the items in a column */
+        }
+
+        .navbar-nav.mx-auto {
+            margin: 0;
+            /* Remove auto margin to align left */
+        }
+
+        .navbar-toggler {
+            margin-left: auto;
+            /* Keep the toggle button on the right */
+        }
+    }
+
+    /* Full-Screen Sections */
+    section {
+        width: 100%;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        padding: 1rem;
+        background: linear-gradient(135deg, #dddbca, #d7dbd0);
+    }
+
+    #explore {
+        padding-top: 110px;
+        /* Adjust based on your navbar height */
+    }
+
+    .swiper-slide {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: -10px;
+        height: 100%;
+        transition: background-color 0.5s ease-in-out;
+        padding: 20px;
+        border-radius: 10px;
+        /* Ensure full height */
+    }
+    /* Default Swiper Container Background */
+#explore .swiper {
+    transition: background-color 0.5s ease-in-out;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+/* Default colors for each section */
+
+
+    .swiper-pagination {
+        color: #000;
+    }
+
+    /* Ensure row takes full height of the slide */
+    .full-height-row {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+    }
+
+    /* Ensure both image and text are centered within their columns */
+    .full-height-col {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        /* Centering content */
+        height: 100%;
+        padding: 20px;
+        /* Add padding to maintain spacing */
+    }
+
+    /* Adjust image size dynamically */
+    .placeholder-img {
+        width: 100%;
+        /* Ensure images scale dynamically */
+        max-width: 100%;
+        /* Adjust width as needed */
+        height: auto;
+        /* Maintain aspect ratio */
+        max-height: 450px;
+        /* Prevent images from getting too large */
+        object-fit: contain;
+    }
+
+    /* Styling the buttons with respective classes */
+    /* .mixitup-container .yoga {
+        background-color: #9ecc41;
+        border-color: #7aa52b;
+    }
+
+    .mixitup-container .wellness {
+        background-color: #ffb347;
+        Warm Orange
+        border-color: #e69c3c;
+    }
+
+    .mixitup-container .journal {
+        background-color: #DBCED3;
+        Steel Blue
+        border-color: #3b6a92;
+    } */
+
+    /* Applying hover effect on all buttons */
+    button:hover {
+        opacity: 0.85;
+    }
+
+    /* Default Background for MixItUp section */
+    .mixitup-content {
+        border-radius: 20px;
+        background-color: #CEDBD5;
+        /* Matches Yoga initially */
+        transition: background-color 0.5s ease-in-out;
+    }
+
+    .swiper-button-prev,
+    .swiper-button-next {
+        color: #000;
+    }
+
+    @media screen and (max-width: 768px) {
+
+        /* Stack image and text vertically */
+        .full-height-row {
+            flex-direction: column;
+            height: auto;
+        }
+
+        /* Ensure full width for both columns */
+        .full-height-col {
+            width: 93%;
+            text-align: center;
+            padding: 10px;
+        }
+
+        /* Adjust image size */
+        .full-height-col img {
+            width: 90%;
+            max-width: 300px;
+            /* Prevents oversized images */
+            height: auto;
+        }
+
+        /* Ensure text is centered properly */
+        .full-height-col.text-start {
+            text-align: center;
+        }
+    }
+
+    /* Ensure full-height centering for all sections */
+    .mix {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 80vh;
+        /* Adjust based on layout */
+        text-align: center;
+        padding: 2rem;
+    }
+
+    /* Heading styles for mix-it-up sections */
+    .mix h2 {
+        font-size: 2rem;
+        font-weight: bold;
+        margin-bottom: 1rem;
+    }
+
+    /* Paragraph styling */
+    .mix p {
+        font-size: 1.2rem;
+        max-width: 800px;
+        margin: 0 auto 1.5rem;
+    }
+
+    /* Button styling for uniformity */
+    .mix button {
+        padding: 10px 20px;
+        font-size: 1rem;
+        border-radius: 6px;
+        background-color: #28a745;
+        color: white;
+        border: none;
+        transition: 0.3s;
+    }
+
+    .mix button:hover {
+        background-color: #218838;
+    }
+
+
+    /* MixItUp (Filtering System) */
+    .mixitup-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        justify-content: center;
+        margin-bottom: 1rem;
+    }
+
+    .mixitup-item {
+        background-color: var(--primary-color);
+        padding: 0.75rem 1rem;
+        border-radius: 8px;
+        text-align: center;
+        cursor: grab;
+        transition: 0.3s;
+        border: none;
+        font-weight: 600;
+        font-size: var(--font-size-lg);
+    }
+
+    .mixitup-item:hover {
+        opacity: .7;
+    }
+
+    /* FAQ Section */
+    #faq {
+        padding: 80px 0;
+        background-color: var(--primary-color);
+        text-align: center;
+    }
+
+    #faq h1 {
+        font-weight: bold;
+        margin-bottom: 20px;
+        font-size: var(--font-size-xl);
+        color: var(--heading-color);
+    }
+
+    .accordion-item {
+        border: none;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px var(--box-shadow-color);
+        margin-bottom: 10px;
+    }
+
+    .accordion-button {
+        font-weight: bold;
+        font-size: var(--font-size-lg);
+        background-color: var(--secondary-color);
+        color: var(--text-color);
+        border-radius: 8px;
+    }
+
+    .accordion-button:not(.collapsed) {
+        background-color: var(--accent-color);
+        color: var(--heading-color);
+        box-shadow: none;
+    }
+
+    .accordion-body {
+        font-size: var(--font-size-base);
+        line-height: 1.6;
+    }
+
+    footer .form-control {
+        border-radius: 5px;
+        border: none;
+        padding: 10px;
+    }
+
+    footer .btn-primary {
+        background-color: #007bff;
+        /* Bootstrap primary color */
+        border: none;
+        padding: 10px 20px;
+        border-radius: 5px;
+    }
+
+    footer .btn-primary:hover {
+        background-color: #0056b3;
+    }
+
+
+    

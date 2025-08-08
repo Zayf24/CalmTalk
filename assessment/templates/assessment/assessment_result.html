@@ -1,0 +1,158 @@
+{% extends 'users/base.html' %}
+
+{% block head %}
+  <style>
+    /* General Styling for the Results Page */
+    h1 {
+      font-size: 2.5rem;
+      font-weight: bold;
+      color:rgb(62, 62, 62); 
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    /* Alert Box Styling */
+    .alert {
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+
+    /* Success Alert */
+    .alert-success {
+      background-color: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+
+    /* Warning Alert */
+    .alert-warning {
+      background-color: #fff3cd;
+      color: #856404;
+      border: 1px solid #ffeeba;
+    }
+
+    /* Button Styling */
+    .btn {
+      padding: 12px 24px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      border-radius: 5px;
+      transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+      margin: 10px 0;
+    }
+
+    /* Primary Button */
+    .btn-primary {
+      background-color: #5c443d;
+      color: white;
+      border: none;
+    }
+
+    .btn-primary:hover {
+      background-color: #4a362f;
+      transform: scale(1.05);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .btn-primary:focus {
+      outline: none;
+      box-shadow: 0 0 10px rgba(92, 68, 61, 0.8);
+    }
+
+    /* Secondary Button */
+    .btn-secondary {
+      background-color: #6c757d;
+      color: white;
+      border: none;
+    }
+
+    .btn-secondary:hover {
+      background-color: #5a6268;
+      transform: scale(1.05);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .btn-secondary:focus {
+      outline: none;
+      box-shadow: 0 0 10px rgba(92, 68, 61, 0.8);
+    }
+
+    /* Resource Links Section */
+    .recommendations {
+      background-color: #f4f4f9;
+      padding: 1.5rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      margin-top: 2rem;
+    }
+
+    .recommendations h3 {
+      font-size: 1.5rem;
+      color: #5c443d;
+      margin-bottom: 1rem;
+    }
+
+    /* Link to Assessment */
+    .mt-3 a {
+      color: #5c443d;
+      font-weight: 500;
+      font-size: 1.1rem;
+      text-decoration: none;
+      transition: color 0.2s ease-in-out;
+    }
+
+    .mt-3 a:hover {
+      color: #4a362f;
+    }
+
+    /* Centering the Buttons */
+    .button-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      gap: 1rem; /* Space between buttons */
+    }
+  </style>
+{% endblock head %}
+
+{% block main %}
+  <h1 >Your Score: {{ percentage|floatformat:0 }}%</h1>
+
+  {% if show_professional %}
+    <div class="alert alert-warning">
+        <h3>We recommend consulting a professional</h3>
+    </div>
+  {% else %}
+    <div class="alert alert-success">
+        <h3>You are Mentally Fit</h3>
+    </div>
+    <!-- <div class="recommendations">
+        <h3>Recommended Resources</h3>
+        Add your resource links here
+        <ul>
+          <li><a href="#">Mental Health Tips</a></li>
+          <li><a href="#">Self-Care Practices</a></li>
+          <li><a href="#">Mindfulness Exercises</a></li>
+        </ul>
+    </div> -->
+  {% endif %}
+
+  <div class="button-container">
+
+    <a href="{% url 'progress_report' %}" class="btn btn-secondary">
+      View Progress Report
+    </a>
+
+    <div class="mt-3">
+      <a href="{% url 'assessment_test' %}" class="text-primary text-decoration-none">
+          Want to take another assessment?
+      </a>
+    </div>
+  </div>
+{% endblock main %}

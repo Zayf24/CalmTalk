@@ -1,0 +1,269 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'users/css/hero.css' %}">
+    <!-- Fonts & CSS -->
+  <!-- <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet"/> -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+
+    <style>
+.btn {
+    background-color: #5c443d;
+    color: #fff;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: background-color 0.3s ease, transform 0.2s ease-in-out;
+}
+
+.btn:hover {
+    background-color:#4a362f;
+    color: #fff;
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+
+/* Back to Journal Button */
+.btn-primary {
+    background-color: #5c443d;
+    border: none;
+    color: #fff;
+    font-weight: 400; /* Lighter font weight */
+    padding: 10px 20px;
+    display: inline-block;
+    margin-top: 15px;
+}
+
+.btn-primary:hover {
+    background-color: #4a362f;
+}
+.btn-primary:active{
+    background-color: #4a362f;
+}
+</style>
+</head>
+<body >
+    <nav id="navbar" class="navbar navbar-expand-md" >
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="#home">CALMTALK</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div id="menu" class="collapse navbar-collapse">
+                
+               <ul class="navbar-nav ms-auto"> 
+    <div class="auth-buttons">
+        <a class="btn-login text-decoration-none" href="{% url 'login' %}">Login</a>
+        <a class="btn-signup text-decoration-none" href="{% url 'register' %}">SignUp</a>
+    </div>
+</ul>
+            </div>
+        </div>
+      </nav>
+
+<!-- Updated HTML with unique class names -->
+<section class="home-section" id="home">
+    <div class="home-container" data-aos="fade-down" data-aos-delay="200" data-aos-duration="400">
+        <div class="home-content">
+            <h1 style="font-weight: bolder;">Begin Your Journey to Mental Wellness</h1>
+            <p class="home-subtitle">Find peace, understanding, and professional support in your personal growth journey</p>
+            <a class="btn-lg mt-3 btn btn" href="{% url 'home' %}">Get Started</a>
+        </div>
+        <div class="home-image">    
+            <div class="home-image-wrapper">
+                <!-- <img src="{% static 'users/img/calmtalk-removebg-preview.png' %}" alt="Mental wellness illustration"> -->
+                 <img src="https://static.vecteezy.com/system/resources/previews/029/290/771/non_2x/ai-generative-of-a-man-practicing-mindfulness-and-meditation-in-a-peaceful-natural-environment-sony-a7s-realistic-image-ultra-hd-high-design-very-detailed-free-photo.jpg" style="opacity: .9;box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);max-width: 900px;" alt="">
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="main-section" id="what" >
+    <div class="content-area">
+        <div class="image-area" data-aos="fade-right" data-aos-delay="200" data-aos-duration="400">
+            <img src="https://themobileappsman.com.au/wp-content/uploads/2022/07/MentalHealthApp-Phone-2.png" alt="CalmTalk app interface" class="app-image">
+          </div>
+      <div class="text-area"  data-aos="fade-left" data-aos-delay="200" data-aos-duration="400">
+        <h1 class="primary-title">What is CalmTalk?</h1>
+        <p class="subtitle">CalmTalk is your trusted companion on the journey to mental wellness.</p>
+        
+        <div class="info-cards">
+          <div class="card-item">
+            <div class="icon-box">💬</div>
+            <p class="icon-p">Professional online therapy sessions with licensed counselors</p>
+          </div>
+          
+          <div class="card-item">
+            <div class="icon-box">🧘</div>
+            <p class="icon-p">Guided meditation and mindfulness exercises</p>
+          </div>
+          
+          <div class="card-item">
+            <div class="icon-box">👥</div>
+            <p class="icon-p">Supportive community forums and group sessions</p>
+          </div>
+        </div>
+  
+        <a class="cta-button text-decoration-none" href="{% url 'home' %}">Start Your Journey</a>
+      </div>
+      
+      
+    </div>
+  </section>
+
+  
+<section class="why-calmtalk" id="why">
+    <div class="container">
+        <div class="content-wrapper">
+            
+            <div class="text-content" data-aos="fade-right" data-aos-delay="200" data-aos-duration="400">
+                <h2>Why CalmTalk?</h2>
+                <p class="lead">Your mental wellness journey deserves a companion that truly understands and supports you every step of the way.</p>
+                <div class="features-list">
+                    <div class="feature-item">
+                        <h3>Professional Support</h3>
+                        <p>Access licensed therapists and counselors from the comfort of your home, ensuring quality mental healthcare is always within reach.</p>
+                    </div>
+                    <div class="feature-item">
+                        <h3>Holistic Approach</h3>
+                        <p>Combine traditional therapy with mindfulness exercises, meditation, and community support for comprehensive mental wellness.</p>
+                    </div>
+                    <div class="feature-item">
+                        <h3>Safe Space</h3>
+                        <p>Join a supportive community where you can share, learn, and grow in a judgment-free environment.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="image-container"  data-aos="fade-left" data-aos-delay="200" data-aos-duration="400">
+                <div class="circle-bg"></div>
+                <img src="https://themobileappsman.com.au/wp-content/uploads/2022/07/MentalHealthApp-Phone-2.png" alt="Mental wellness illustration" class="feature-image">
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="key-features" id="feature">
+    <div class="container">
+        <h2 class="section-title">Key Features</h2>
+        <p class="section-subtitle">Discover what makes CalmTalk your ideal mental wellness companion</p>
+        
+        <div class="features-grid">
+            <!-- Feature Card 1 -->
+            <div class="feature-card" data-aos="flip-right" data-aos-duration="600">
+                <div class="feature-icon">
+                    <i class="ri-24-hours-line"></i>
+                </div>
+                <h3>24/7 Professional Support</h3>
+                <p>Access licensed therapists and counselors anytime, anywhere. Get the support you need when you need it most through secure video sessions or chat.</p>
+            </div>
+
+            <!-- Feature Card 2 -->
+            <div class="feature-card" data-aos="flip-right"  data-aos-delay="300" data-aos-duration="600">
+                <div class="feature-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h3>Mindfulness Exercises</h3>
+                <p>Practice guided meditation, breathing exercises, and mindfulness techniques designed to reduce stress and improve mental clarity.</p>
+            </div>
+
+            <!-- Feature Card 3 -->
+            <div class="feature-card" data-aos="flip-right" data-aos-delay="600" data-aos-duration="600">
+                <div class="feature-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h3>Community Support</h3>
+                <p>Connect with others on similar journeys in our moderated support groups and forums. Share experiences and find strength in community.</p>
+            </div>
+
+            <!-- Feature Card 4 -->
+            <div class="feature-card" data-aos="flip-right" data-aos-delay="900" data-aos-duration="600">
+                <div class="feature-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h3>Progress Tracking</h3>
+                <p>Monitor your mental wellness journey with mood tracking, journal entries, and progress reports to help you understand your growth.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <footer class="bg-dark text-white pt-5 pb-4">
+        <div class="container text-center text-md-start">
+            <div class="row">
+              <div class="col-md-4 col-lg-3 col-xl-3 mx-auto mb-4 ">
+                <h5 class="fw-bold text-uppercase text-center me-4 mb-4">Get in Touch</h5>
+    
+                <!-- About Section -->
+                <form action="https://api.web3forms.com/submit" class="form " method="POST">
+    
+                  <!-- Replace with your Access Key -->
+                  <input type="hidden" name="access_key" value="c726cd39-343c-4baa-b1c8-15b47c4dd1c3">
+              
+                  <!-- Form Inputs. Each input must have a name="" attribute -->
+                  <input type="text" class="form-control mb-3"  name="name" placeholder="Your Name"  required>
+                  <input type="email" class="form-control mb-3" name="email"  placeholder="Your Email" required>
+                  <textarea name="message" class="form-control mb-3" placeholder="Your Message" required></textarea>
+              
+                  <!-- Honeypot Spam Protection -->
+                  <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
+                  
+                  <button type="submit" class="btn btn-primary w-100">Submit Form</button>
+              
+              </form>
+              </div>
+                
+                <!-- Quick Links -->
+                <div class="col-md-2 col-lg-2 col-xl-2 mx-auto mb-4 m-3 mt-3">
+                    <h5 class="fw-bold text-uppercase mb-4">Quick Links</h5>
+                    <ul class="list-unstyled p-6">
+                        <li><a href="#home" class="text-white text-decoration-none">Home</a></li>
+                        <li><a href="#explore" class="text-white text-decoration-none">Explore</a></li>
+                        <li><a href="#blog" class="text-white text-decoration-none">Blogs</a></li>
+                        <li><a href="#faq" class="text-white text-decoration-none">FAQ</a></li>
+                        <li><a href="#dashboard" class="text-white text-decoration-none">Dashboard</a></li>
+                    </ul>
+    
+                    
+                </div>
+    
+                <div class="col-md-3 col-lg-3 col-xl-3 mx-auto mb-4">
+                  <h5 class="fw-bold text-uppercase">CalmTalk</h5>
+                  <p>Your go-to platform for mindfulness, mental wellness, and peaceful discussions.</p>
+                    <br>
+                  <h5 class="fw-bold text-uppercase">Address</h5>
+                    <p><i class="fas fa-envelope "></i>calmTalk@gmail.com</p>
+                    <p><i class="fas fa-phone "></i>+91 1478523690</p>
+                    <p><i class="fas fa-map-marker-alt"></i>Sanand Chokdii</p>
+              </div>
+                
+            </div>
+    
+            <!-- Copyright -->
+            <div class="text-center mt-3">
+                <p>&copy; 2025 CalmTalk. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    
+
+      <!-- =========JS Scripts======== -->
+  <script src="{% static 'users/js/calmtalk.js'%}"></script>
+  <!-- <script src="assets/js/scrollreveal.min.js"></script> -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init();
+  </script>
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mixitup"></script>
+
+</body>
+</html>

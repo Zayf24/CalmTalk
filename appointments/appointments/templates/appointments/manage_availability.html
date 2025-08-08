@@ -1,0 +1,97 @@
+{% extends "users/base.html" %}
+
+{% block main %}
+<div class="container my-5">
+    <div class="card">
+        <div class="card-header bg-primary text-white">
+            <h2>Manage Availability</h2>
+        </div>
+        <div class="card-body">
+            <!-- Add Availability Form -->
+            <div class="mb-5">
+                <h4>Add New Availability</h4>
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    <!-- Date Input -->
+                    <div class="mb-3">
+                        <label for="id_date" class="form-label">Date</label>
+                        {{ form.date }}
+                    </div>
+
+                    <!-- Time Range -->
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="id_start_time" class="form-label">Start Time</label>
+                            {{ form.start_time }}
+                        </div>
+                        <div class="col-md-6">
+                            <label for="id_end_time" class="form-label">End Time</label>
+                            {{ form.end_time }}
+                        </div>
+                    </div>
+
+                    <!-- Interval Selection -->
+                    <div class="mb-3">
+                        <label for="id_interval" class="form-label">Time Slot Duration (minutes)</label>
+                        {{ form.interval }}
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Add Slots</button>
+                </form>
+            </div>
+
+            <!-- Current Availability -->
+            <div class="mt-5">
+                <h4>Current Availability</h4>
+                {% if availability %}
+                <div class="row row-cols-1 row-cols-md-3 g-4">
+                    {% for date_str, slots in availability.items %}
+                    <div class="col">
+                        <div class="card h-100">
+                            <div class="card-header">
+                                {{ date_str|date:"D, M j" }}
+                            </div>
+                            <div class="card-body">
+                                <ul class="list-group list-group-flush">
+                                    {% for slot in slots %}
+                                    <li class="list-group-item">
+                                        {{ slot }}
+                                    </li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="alert alert-info">
+                    No availability set. Add slots using the form above.
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Initialize date picker and time pickers
+document.addEventListener('DOMContentLoaded', function() {
+    // Date input
+    const dateInput = document.getElementById('id_date');
+    if(dateInput) {
+        dateInput.type = 'date';
+        dateInput.min = new Date().toISOString().split('T')[0];
+    }
+
+    // Time inputs
+    ['start_time', 'end_time'].forEach(field => {
+        const input = document.getElementById(`id_${field}`);
+        if(input) input.type = 'time';
+    });
+});
+</script>
+{% endblock %}

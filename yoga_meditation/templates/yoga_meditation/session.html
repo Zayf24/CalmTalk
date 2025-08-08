@@ -1,0 +1,97 @@
+{% extends "users/base.html" %}
+
+{% block head %}
+<style>
+    .session-container {
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 15px;
+        padding: 2rem;
+    }
+    #timer {
+        font-size: 4rem;
+        color: #5c443d;
+        font-weight: bold;
+    }
+    .progress-bar-custom {
+        background-color: #5c443d;
+        height: 8px;
+    }
+</style>
+{% endblock %}
+
+{% block main %}
+<div class="container my-5 session-container" data-activity-id="{{ activity.id }}" 
+     data-duration="{{ duration_seconds }}">
+    <h2 class="mb-4" style="color: #5c443d;">{{ activity.name }}</h2>
+    
+    <div class="text-center">
+        <div id="timer">00:00</div>
+        <div class="progress mt-3">
+            <div class="progress-bar progress-bar-custom" role="progressbar" style="width: 0%"></div>
+        </div>
+        
+        <div class="mt-4">
+            <button id="complete-btn" class="btn btn-custom me-2">Complete Session</button>
+            <button id="cancel-btn" class="btn btn-outline-custom">Cancel Session</button>
+        </div>
+    </div>
+</div>
+
+<script>
+let timer;
+let seconds = 0;
+const duration = parseInt("{{ duration_seconds }}");
+const progressBar = document.querySelector('.progress-bar');
+const timerDisplay = document.getElementById('timer');
+
+function updateTimer() {
+    seconds++;
+    const minutes = Math.floor(seconds / 60);
+    const remainingSeconds = seconds % 60;
+    timerDisplay.textContent = 
+        `${String(minutes).padStart(2, '0')}:${String(remainingSeconds).padStart(2, '0')}`;
+    
+    const progress = (seconds / duration) * 100;
+    progressBar.style.width = `${Math.min(progress, 100)}%`;
+    
+    if(seconds >= duration) {
+        clearInterval(timer);
+        saveSession('completed');
+    }
+}
+
+function saveSession(status) {
+    const formData = new FormData();
+    formData.append('activity_id', "{{ activity.id }}");
+    formData.append('status', status);
+    formData.append('duration', seconds);
+    
+    // Corrected fetch URL
+    fetch("{% url 'save_session' %}", {
+        method: 'POST',
+        headers: {
+            'X-CSRFToken': '{{ csrf_token }}',
+        },
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        // Corrected redirect URL
+        window.location.href = "{% url 'activity_list' %}";
+    });
+}
+
+document.getElementById('complete-btn').addEventListener('click', () => {
+    clearInterval(timer);
+    saveSession('completed');
+});
+
+document.getElementById('cancel-btn').addEventListener('click', () => {
+    clearInterval(timer);
+    saveSession('abandoned');
+});
+
+// Start timer
+timer = setInterval(updateTimer, 1000);
+</script>
+{% endblock %}

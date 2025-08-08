@@ -1,0 +1,149 @@
+{% extends 'users/base.html' %}
+
+{% block head %}
+<style>
+    /* General Styling */
+    body {
+        {% comment %}   background-color: var(--background-color); {% endcomment %}
+        color: var(--text-color);
+        font-family: var(--font-family);
+    }
+
+    /* Container */
+    .container {
+        max-width: 900px;
+        margin: auto;
+        padding: 20px;
+    }
+
+    /* Heading */
+    h2 {
+        color: var(--heading-color);
+        font-size: var(--font-size-xl);
+        text-align: center;
+        margin-bottom: 20px;
+        font-weight: 700;
+    }
+
+    /* Card Styles */
+    .card {
+        box-shadow: 0 4px 6px var(--box-shadow-color);
+        border: none;
+        border-radius: 10px;
+        transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    }
+
+    .card:hover {
+        transform: scale(1.02);
+        box-shadow: 0 6px 10px var(--box-shadow-color);
+    }
+
+    .card-body {
+        padding: 20px;
+        border-radius: 10px;
+    }
+
+    .card-title {
+        font-size: var(--font-size-lg);
+        font-weight: bold;
+    }
+
+    .card-text {
+        overflow-wrap: break-word;
+        font-size: var(--font-size-md);
+    }
+
+    /* Badge Styles */
+    .badge {
+        padding: 5px 10px;
+        border-radius: 5px;
+        font-weight: bold;
+    }
+
+    /* Buttons */
+    .btn {
+        border-radius: 8px;
+        font-weight: bold;
+        transition: background-color 0.3s ease, transform 0.2s ease-in-out;
+    }
+
+    .btn-primary {
+        background-color: #5c443d;
+        border: none;
+        color: #fff;
+        font-weight: 400; /* Lighter font weight */
+    }
+
+    .btn:hover {
+        transform: translateY(-2px);
+        opacity: 0.9;
+    }
+
+    .btn-primary {
+        background-color: #5c443d;
+        border: none;
+        color: #fff;
+    }
+
+    .btn-primary:hover {
+        background-color: #4a362f;
+    }
+
+    /* Mood Analytics Button */
+    .analytics-btn {
+        font-weight: 400;
+        display: block;
+        width: fit-content;
+        margin: 20px auto;
+        background-color: #5c443d;
+        border: none;
+        color: #fff;
+        padding: 10px 20px;
+        font-size: var(--font-size-md);
+    }
+
+    .analytics-btn:hover {
+        background-color: #4a362f;
+        opacity: 0.9;
+        color : #fff;   
+    }
+</style>
+{% endblock head %}
+
+{% block main %}
+<div class="container">
+
+<div class="d-flex justify-content-between align-items-center">
+    <h2 class="mx-auto">My Journal Entries</h2>
+    <a href="{% url 'journal_entry' %}" class="me-3 mb-3 btn btn-primary btn-sm"> Add New Entry</a>
+</div>
+
+    <div class="row">
+        {% for entry in entries %}
+        <div class="col-md-6 mb-4">
+            <div class="card" style="background-color: {{ entry.mood.color }}; color: {{ entry.mood.text_color }};">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="card-title">{{ entry.created_at|date:"F d, Y" }}</h5>
+                        <span class="badge" style="background-color: var(--accent-color); color: var(--text-color);">
+                            Mood: {{ entry.mood.name }}
+                        </span>
+                    </div>
+                    <p class="card-text mt-3">{{ entry.content|safe|truncatechars:100 }}</p>
+                    <a href="{% url 'journal_detail' entry.id %}" class="btn btn-primary btn-sm" id="readmore">Read More</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <p class="text-center">No entries yet. <a href="{% url 'journal_entry' %}">Create your first entry!</a></p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- Mood Analytics Button -->
+<div class="text-center mt-4">
+    <a href="{% url 'journal_analysis' %}" class="btn analytics-btn">View Mood Analytics</a>
+</div>
+{% endblock main %}
